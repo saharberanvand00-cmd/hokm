@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حکم – بازی تمرینی</title>
+<meta name="claude:search" content="بازی کارتی حکم ایرانی چهار نفره. میز بیضی چوبی با پارچه سبز و تزئین طلایی، آواتار و پلاک نام برای هر بازیکن. بازیکن در برابر سه ربات بازی می‌کند.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--gold:#e0b64a;--text:#f4ead3;--red:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;-webkit-user-select:none;user-select:none;background:#3b2412}
+#app{height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 0 0,#8d2b2b 0,#2a3e7a 60px,transparent 130px),radial-gradient(circle at 100% 0,#2a3e7a 0,#8d2b2b 60px,transparent 130px),repeating-linear-gradient(90deg,#4a2a14 0 38px,#3f2311 38px 40px,#52301a 40px 78px,#38200f 78px 80px)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;z-index:3}
+.ib{width:40px;height:40px;border-radius:10px;background:linear-gradient(#3a2a18,#1b130a);border:2px solid #b8893a;color:var(--gold);font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px #000a}
+.pill{background:linear-gradient(#3a2a18,#1b130a);border:2px solid #b8893a;border-radius:20px;padding:4px 14px;font-size:13px;display:flex;gap:10px;align-items:center}
+.pill b{color:var(--gold);font-size:16px}
+.stage{flex:1;position:relative;min-height:0}
+.oval{position:absolute;left:5%;right:5%;top:34px;bottom:44px;border-radius:50%;padding:14px;background:linear-gradient(135deg,#a9742f,#5a3416 55%,#8a5a2b);box-shadow:0 10px 24px #000b,inset 0 0 0 2px #e0b64a66}
+.felt{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(ellipse,#23864f,#0f4a29 80%);box-shadow:inset 0 0 50px #000d;border:2px solid #c9992e88}
+.emb{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;border:2px solid #e0b64a88;display:flex;align-items:center;justify-content:center;font-size:40px;color:#e0b64acc;box-shadow:0 0 0 6px #e0b64a22}
+.pl{position:absolute}
+.pl.p0{bottom:12%;left:50%;margin-left:-29px}.pl.p2{top:12%;left:50%;margin-left:-29px}
+.pl.p1{right:9%;top:50%;margin-top:-42px}.pl.p3{left:9%;top:50%;margin-top:-42px}
+.seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:2}
+.seat.p0{bottom:0;left:50%;transform:translateX(-50%)}.seat.p2{top:0;left:50%;transform:translateX(-50%)}
+.seat.p1{right:1px;top:50%;transform:translateY(-50%)}.seat.p3{left:1px;top:50%;transform:translateY(-50%)}
+.av{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold);background:#1c1610;position:relative;overflow:hidden;box-shadow:0 3px 8px #000b}
+.av::before{content:"";position:absolute;left:50%;top:20%;width:21px;height:21px;margin-left:-10px;border-radius:50%;background:#c9b99c}
+.av::after{content:"";position:absolute;left:50%;top:57%;width:36px;height:30px;margin-left:-18px;border-radius:50% 50% 0 0;background:#c9b99c}
+.seat.turn .av{box-shadow:0 0 0 3px #fff3,0 0 16px 4px var(--gold)}
+.plate{background:#120d07;border:1.5px solid var(--gold);border-radius:10px;padding:1px 10px;font-size:11px;white-space:nowrap}
+.backs{display:flex;direction:ltr;padding-left:6px}
+.backs i{width:9px;height:18px;border-radius:2px;background:linear-gradient(#c0392b,#6d130f);border:1px solid var(--gold);margin-left:-5px}
+.c{width:58px;height:84px;border-radius:7px;background:#fffdf7;border:1px solid #bdb59f;position:relative;color:#1b1b1b;direction:ltr;box-shadow:0 3px 8px #0009;flex:none;touch-action:none}
+.ix{position:absolute;top:3px;left:4px;display:flex;flex-direction:column;align-items:center;width:13px;font:bold 13px/1 sans-serif}
+.ix i{font-style:normal;font-size:11px}
+.ix.b{top:auto;left:auto;bottom:3px;right:4px;transform:rotate(180deg)}
+.mid2{position:absolute;left:33%;right:33%;top:13%;bottom:13%}
+.mid2.fc{left:20%;right:20%;top:9%;bottom:9%}
+.mid2 svg{width:100%;height:100%;display:block}
+.pip{position:absolute;transform:translate(-50%,-50%);font-size:14px;line-height:1}
+.pip.fl{transform:translate(-50%,-50%) rotate(180deg)}
+.pip.big{font-size:36px}
+.oval.drop{box-shadow:0 0 28px 6px #e0b64acc,0 10px 24px #000b}
+.pl{zoom:.85}
+.c.r{color:var(--red)}
+.c .tl{position:absolute;top:4px;left:5px;display:flex;flex-direction:column;align-items:center;font:bold 15px/1 sans-serif}
+.c .tl i{font-style:normal;font-size:14px}
+.c .mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;padding-top:14px}
+.c.new{animation:fly .35s ease-out}
+@keyframes fly{from{transform:scale(.5) translateY(50px);opacity:0}to{transform:none;opacity:1}}
+.bar{min-height:42px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:14px;z-index:3;padding:0 8px}
+.msg{color:var(--gold);text-shadow:0 1px 3px #000}
+button{border:0;border-radius:10px;padding:8px 18px;font:bold 15px inherit;font-family:inherit;color:#241a05;background:linear-gradient(#f2d273,#c9992e);box-shadow:0 3px 0 #7a5a12,0 4px 10px #0008}
+.suits button{background:linear-gradient(#fff,#e8dfc4);color:#1b1b1b;font-size:28px;padding:4px 16px}.suits button.r{color:var(--red)}
+.hand{display:flex;justify-content:center;height:104px;direction:ltr;padding:16px 6px 0;z-index:3}
+.hand .c{margin-left:-34px;cursor:grab;transition:transform .15s}.hand .c:first-child{margin-left:0}
+.hand .c.ok{transform:translateY(-12px);outline:2px solid var(--gold)}.hand .c.no{opacity:.4}
+@media (orientation:landscape){.oval{left:12%;right:12%;top:20px;bottom:24px}.hand{height:84px}.row{padding:4px 10px}}
+
+#menu{position:absolute;inset:0;z-index:20;display:none;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(8px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 50% 0,#4a3318,#120d07 70%);gap:10px}
+.hd{display:flex;align-items:center;gap:10px;background:linear-gradient(#2c2112,#17100a);border:2px solid #b8893a;border-radius:16px;padding:8px 12px}
+.hd .av{flex:none}.hd .nm{flex:1;font-weight:bold;font-size:16px}.hd .nm small{display:block;font-weight:normal;color:#bfae88;font-size:12px}
+.cn{display:flex;flex-direction:column;gap:5px}.cn div{background:#0d0a06;border:1px solid #b8893a;border-radius:14px;padding:2px 10px;font-size:14px;color:var(--gold);font-weight:bold}
+.logo{text-align:center;font-size:56px;font-weight:900;color:var(--gold);text-shadow:0 3px 0 #7a5a12,0 0 24px #e0b64a66;line-height:1.1;padding:6px 0}
+.logo small{display:block;font-size:14px;color:#bfae88;text-shadow:none;font-weight:normal}
+.quick{display:flex;justify-content:center;gap:14px}
+.qb{position:relative;width:76px;text-align:center;font-size:12px;color:var(--text)}
+.qb span{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 3px;border-radius:16px;font-size:28px;background:linear-gradient(#a8421f,#6d2410);border:2px solid #e0b64a;box-shadow:0 3px 8px #000a}
+.qb i{position:absolute;top:-4px;right:8px;width:16px;height:16px;border-radius:50%;background:#e53935;border:2px solid #120d07}
+.modes{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.mb{height:62px;border-radius:16px;border:2px solid #b8893a;background:linear-gradient(135deg,#221a0e,#0b0805);color:var(--gold);font:900 22px inherit;font-family:inherit;box-shadow:0 4px 10px #000a;position:relative}
+.mb em{position:absolute;top:-8px;left:10px;font-style:normal;font-size:11px;background:#c0392b;color:#fff;border-radius:10px;padding:1px 8px}
+.nav{display:flex;justify-content:space-around;background:linear-gradient(#2c2112,#17100a);border:2px solid #b8893a;border-radius:18px;padding:8px 4px}
+.nav div{text-align:center;font-size:12px;width:70px}.nav span{display:block;font-size:26px}
+#modal{position:absolute;inset:0;z-index:30;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}
+.mo{width:100%;max-width:380px;background:linear-gradient(#2c2112,#17100a);border:2px solid var(--gold);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.mo h3{margin:0;color:var(--gold);text-align:center}
+.mr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0d0a06;border-radius:12px;padding:8px 10px;font-size:14px}
+.mr button{padding:5px 12px;font-size:13px}.mr button[disabled]{opacity:.4;filter:grayscale(1)}
+#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:40;background:#000d;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:8px 18px;font-size:14px;display:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="row"><div class="ib" onclick="showMenu()">☰</div><div class="pill">ما <b id="s0">0</b>:<b id="s1">0</b> آن‌ها <span>|</span> دست <b id="t0">0</b>-<b id="t1">0</b></div><div class="ib">⚙</div></div>
+  <div class="stage" id="stage"></div>
+  <div class="bar" id="bar"></div>
+  <div class="hand" id="hand"></div>
+  <div class="row"><div class="ib">👥</div><div></div><div class="ib">💬</div></div>
+</div>
+<div id="menu"></div><div id="modal"></div><div id="toast"></div>
+<script>
+const SU=['S','H','D','C'],SY={S:'♠',H:'♥',D:'♦',C:'♣'},RK={11:'J',12:'Q',13:'K',14:'A'};
+const NAMES=['شما','ربات ۱','هم‌تیمی','ربات ۳'];
+const rk=r=>RK[r]||r, red=s=>s==='H'||s==='D';
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mkDeck=()=>SU.flatMap(s=>Array.from({length:13},(_,i)=>({s,r:i+2})));
+let G,busy=false;
+function start(hakem,sc){
+  const d=shuffle(mkDeck());
+  G={phase:'trump',hakem,trump:null,sc,tw:[0,0],trick:[],turn:hakem,
+     hands:[0,1,2,3].map(p=>d.slice(p*5,p*5+5)),rest:[0,1,2,3].map(p=>d.slice(20+p*8,28+p*8)),msg:''};
+  render();
+  if(hakem!==0) setTimeout(()=>choose(botTrump(G.hands[hakem])),800);
+}
+function choose(s){G.trump=s;G.phase='play';G.hands=G.hands.map((h,i)=>[...h,...G.rest[i]]);G.turn=G.hakem;render();tick()}
+function legal(p){const h=G.hands[p],lead=G.trick[0]&&G.trick[0].c.s,f=h.filter(c=>c.s===lead);return lead&&f.length?f:h}
+function play(p,c){
+  G.hands[p]=G.hands[p].filter(x=>!(x.s===c.s&&x.r===c.r));
+  G.trick.push({p,c});
+  if(G.trick.length<4){G.turn=(p+1)%4;render();tick();return}
+  busy=true;render();
+  setTimeout(()=>{
+    const w=winner(G.trick);G.tw[w%2]++;G.trick=[];G.turn=w;busy=false;
+    if(G.tw[0]<7&&G.tw[1]<7){render();tick();return}
+    endRound();
+  },1100);
+}
+function winner(t){
+  const tr=t.filter(x=>x.c.s===G.trump),pool=tr.length?tr:t.filter(x=>x.c.s===t[0].c.s);
+  return pool.reduce((b,x)=>x.c.r>b.c.r?x:b).p;
+}
+function endRound(){
+  const wt=G.tw[0]>=7?0:1,lose=G.tw[1-wt],ht=G.hakem%2;
+  let pts=1,kind='';
+  if(lose===0){if(wt!==ht){pts=3;kind=' (حاکم‌کوت!)'}else{pts=2;kind=' (کوت!)'}}
+  G.sc[wt]+=pts;
+  G.phase=G.sc[wt]>=7?'over':'round';
+  G.msg=(wt===0?'تیم شما':'تیم حریف')+' این دور را برد، +'+pts+kind;
+  render();
+}
+function nextRound(){const wt=G.tw[0]>=7?0:1;start(wt===G.hakem%2?G.hakem:(G.hakem+1)%4,G.sc)}
+function tick(){
+  if(G.phase!=='play'||G.turn===0||busy)return;
+  setTimeout(()=>{if(G.phase==='play'&&G.turn!==0&&!busy)play(G.turn,botCard(G.turn))},700);
+}
+function botTrump(h){
+  let b='S',bs=-1;
+  for(const s of SU){const c=h.filter(x=>x.s===s),sc=c.length*20+c.reduce((a,x)=>a+x.r,0);if(sc>bs){bs=sc;b=s}}
+  return b;
+}
+const beats=(a,o)=>a.s===o.s?a.r>o.r:a.s===G.trump;
+function botCard(p){
+  const k=c=>(c.s===G.trump?100:0)+c.r;
+  const l=[...legal(p)].sort((a,b)=>k(a)-k(b));
+  if(!G.trick.length)return l.find(c=>c.s!==G.trump&&c.r>=13)||l[0];
+  let best=G.trick[0];
+  for(const x of G.trick.slice(1))if(beats(x.c,best.c))best=x;
+  if(best.p%2===p%2)return l[0];
+  return l.find(c=>beats(c,best.c))||l[0];
+}
+const PIPS={2:[[.5,0],[.5,1]],3:[[.5,0],[.5,.5],[.5,1]],4:[[0,0],[1,0],[0,1],[1,1]],5:[[0,0],[1,0],[.5,.5],[0,1],[1,1]],6:[[0,0],[1,0],[0,.5],[1,.5],[0,1],[1,1]],7:[[0,0],[1,0],[.5,.25],[0,.5],[1,.5],[0,1],[1,1]],8:[[0,0],[1,0],[.5,.25],[0,.5],[1,.5],[.5,.75],[0,1],[1,1]],9:[[0,0],[1,0],[0,.33],[1,.33],[.5,.5],[0,.67],[1,.67],[0,1],[1,1]],10:[[0,0],[1,0],[.5,.17],[0,.33],[1,.33],[0,.67],[1,.67],[.5,.83],[0,1],[1,1]]};
+function face(r,s){
+  const col=red(s)?'#c62828':'#1b1b1b';
+  const hat=r===13?'<path d="M14 8L15 3L18 6L20 2L22 6L25 3L26 8Z" fill="#d4a017"/>':r===12?'<path d="M15 8Q20 1 25 8Z" fill="#d4a017"/><circle cx="20" cy="3" r="1.6" fill="#d4a017"/>':`<path d="M14 9Q20 1 26 9Z" fill="${col}"/><path d="M25 5Q31 2 32 8" stroke="#d4a017" fill="none"/>`;
+  const h=`<path d="M8 28Q10 18 20 17Q30 18 32 28Z" fill="${col}"/><circle cx="20" cy="12" r="5" fill="#f1c9a0" stroke="#333" stroke-width=".5"/>${hat}<text x="31" y="12" font-size="7" fill="${col}" text-anchor="middle">${SY[s]}</text>`;
+  return `<svg viewBox="0 0 40 56"><rect x="1" y="1" width="38" height="54" rx="2" fill="#fbf3dc" stroke="#d4a017"/><g>${h}</g><g transform="rotate(180 20 28)">${h}</g></svg>`;
+}
+const cardEl=(c,cls='')=>{
+  const sy=SY[c.s],ix=`<b>${rk(c.r)}</b><i>${sy}</i>`;
+  let mid;
+  if(c.r>=11)mid=face(c.r,c.s);
+  else if(c.r===14)mid=`<span class="pip big" style="left:50%;top:50%">${sy}</span>`;
+  else mid=PIPS[c.r].map(([x,y])=>`<span class="pip${y>.5?' fl':''}" style="left:${x*100}%;top:${y*100}%">${sy}</span>`).join('');
+  return `<div class="c ${red(c.s)?'r':''} ${cls}"><div class="ix">${ix}</div><div class="ix b">${ix}</div><div class="mid2${c.r>=11?' fc':''}">${mid}</div></div>`;
+};
+const $=id=>document.getElementById(id);
+function render(){
+  $('s0').textContent=G.sc[0];$('s1').textContent=G.sc[1];
+  $('t0').textContent=G.tw[0];$('t1').textContent=G.tw[1];
+  const last=G.trick[G.trick.length-1];
+  $('stage').innerHTML=`<div class="oval"><div class="felt"><div class="emb">${G.trump?SY[G.trump]:'♠'}</div>`+
+    G.trick.map(x=>`<div class="pl p${x.p}">${cardEl(x.c,x===last&&!busy?'new':'')}</div>`).join('')+`</div></div>`+
+    [0,1,2,3].map(p=>`<div class="seat p${p} ${G.turn===p&&G.phase==='play'?'turn':''}"><div class="av"></div><div class="plate">${NAMES[p]}${G.hakem===p?' 👑':''}</div>${p?`<div class="backs">${'<i></i>'.repeat(G.hands[p].length)}</div>`:''}</div>`).join('');
+  const hand=[...G.hands[0]].sort((a,b)=>SU.indexOf(a.s)-SU.indexOf(b.s)||b.r-a.r);
+  const myTurn=G.phase==='play'&&G.turn===0&&!busy;
+  const ok=myTurn?legal(0):[];
+  const hEl=$('hand');
+  hEl.innerHTML=hand.map(c=>cardEl(c,myTurn?(ok.some(x=>x.s===c.s&&x.r===c.r)?'ok':'no'):'')).join('');
+  const ov=document.querySelector('.oval');
+  const inside=(x,y)=>{const r=ov.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom};
+  [...hEl.children].forEach((el,i)=>{
+    const c=hand[i];
+    if(!(myTurn&&ok.some(x=>x.s===c.s&&x.r===c.r)))return;
+    el.onpointerdown=e=>{
+      e.preventDefault();el.setPointerCapture(e.pointerId);
+      const x0=e.clientX,y0=e.clientY;let moved=0;
+      el.style.transition='none';el.style.zIndex=99;
+      el.onpointermove=m=>{
+        const dx=m.clientX-x0,dy=m.clientY-y0;moved=Math.max(moved,Math.hypot(dx,dy));
+        el.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`;
+        ov.classList.toggle('drop',inside(m.clientX,m.clientY));
+      };
+      el.onpointerup=m=>{
+        ov.classList.remove('drop');
+        if(moved<8||inside(m.clientX,m.clientY))play(0,c);
+        else{el.style.transition='';el.style.zIndex='';el.style.transform=''}
+      };
+    };
+  });
+  const bar=$('bar');
+  if(G.phase==='trump'){
+    bar.innerHTML=G.hakem===0?'<span class="msg">شما حاکم هستید؛ حکم را انتخاب کنید</span><div class="suits">'+SU.map(s=>`<button class="${red(s)?'r':''}" data-s="${s}">${SY[s]}</button>`).join(' ')+'</div>':`<span class="msg">${NAMES[G.hakem]} در حال انتخاب حکم…</span>`;
+    bar.querySelectorAll('button').forEach(b=>b.onclick=()=>choose(b.dataset.s));
+  }else if(G.phase==='round'){bar.innerHTML=`<span class="msg">${G.msg}</span><button id="nx">دور بعد</button>`;$('nx').onclick=nextRound}
+  else if(G.phase==='over'){bar.innerHTML=`<span class="msg">${G.sc[0]>G.sc[1]?'🏆 تیم شما برنده شد!':'تیم حریف برنده شد'}</span><button id="nx">بازی جدید</button>`;$('nx').onclick=()=>start(0,[0,0])}
+  else bar.innerHTML=myTurn?'<span class="msg">نوبت شماست</span>':'';
+}
+try{Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor("#3b2412");Telegram.WebApp.setBackgroundColor("#3b2412")}catch(e){}
+
+const K='hokm_v1',today=()=>new Date().toISOString().slice(0,10);
+let SV={coins:500,tickets:5,streak:0,last:'',day:'',rounds:0,rw:0,gw:0,done:[0,0,0]};
+try{Object.assign(SV,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(SV))}catch(e){}};
+if(SV.day!==today()){SV.day=today();SV.rounds=SV.rw=SV.gw=0;SV.done=[0,0,0];save()}
+const MS=[{t:'۳ دور بازی کن',k:'rounds',n:3,r:30},{t:'۲ دور ببر',k:'rw',n:2,r:50},{t:'یک بازی کامل ببر',k:'gw',n:1,r:100}];
+const U=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user)||{};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const canDaily=()=>SV.last!==today();
+const dailyAmt=()=>50+Math.min(SV.streak,6)*10;
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
+const hookRound=()=>{const wt=G.tw[0]>=7?0:1;SV.rounds++;if(wt===0){SV.rw++;SV.coins+=5}if(G.phase==='over'&&wt===0){SV.gw++;SV.coins+=50}save()};
+const _er=endRound;endRound=function(){_er();hookRound()};
+function claimDaily(){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);SV.streak=SV.last===y?SV.streak+1:0;SV.coins+=dailyAmt();SV.last=today();save();modal(null);showMenu();toast('جایزه دریافت شد 🎁')}
+function claimM(i){const m=MS[i];if(SV[m.k]>=m.n&&!SV.done[i]){SV.done[i]=1;SV.coins+=m.r;save();modal('m');showMenu()}}
+function modal(t){
+  const e=$('modal');if(!t){e.style.display='none';return}
+  let h='';
+  if(t==='d')h=`<h3>🎁 جایزه روزانه</h3><div class="mr"><span>امروز: ${fa(dailyAmt())} سکه</span><span>روز پیاپی: ${fa(SV.streak)}</span></div><button ${canDaily()?'':'disabled'} onclick="claimDaily()">${canDaily()?'دریافت جایزه':'فردا دوباره بیا'}</button>`;
+  else h='<h3>📜 ماموریت‌های امروز</h3>'+MS.map((m,i)=>`<div class="mr"><span>${m.t}<br><small>${fa(Math.min(SV[m.k],m.n))}/${fa(m.n)} · ${fa(m.r)} سکه</small></span><button ${SV[m.k]>=m.n&&!SV.done[i]?'':'disabled'} onclick="claimM(${i})">${SV.done[i]?'گرفته شد':'دریافت'}</button></div>`).join('');
+  e.innerHTML=`<div class="mo">${h}<button onclick="modal(null)" style="background:#3a2d17;color:#e0b64a">بستن</button></div>`;e.style.display='flex';
+}
+function showMenu(){
+  const m=$('menu'),soon="toast('به‌زودی 🚧')";
+  const claimable=MS.some((x,i)=>SV[x.k]>=x.n&&!SV.done[i]);
+  m.innerHTML=`<div class="hd"><div class="av"></div><div class="nm">${esc(U.first_name||'بازیکن')}<small>سطح ${fa(1+Math.floor(SV.gw/3))}</small></div><div class="cn"><div>🪙 ${fa(SV.coins)}</div><div>🎟 ${fa(SV.tickets)}</div></div></div>
+  <div class="logo">♠ حکم ♠<small>بازی کارتی ایرانی</small></div>
+  <div class="quick"><div class="qb" onclick="modal('d')"><span>🎁</span>${canDaily()?'<i></i>':''}جایزه روزانه</div><div class="qb" onclick="modal('m')"><span>📜</span>${claimable?'<i></i>':''}ماموریت</div><div class="qb" onclick="${soon}"><span>🏆</span>دستاورد</div></div>
+  <div class="modes"><button class="mb" onclick="${soon}">بازی آنلاین<em>به‌زودی</em></button><button class="mb" onclick="$('menu').style.display='none';start(0,[0,0])">بازی تمرینی</button><button class="mb" onclick="${soon}">بازی اختصاصی<em>به‌زودی</em></button><button class="mb" onclick="${soon}">بازی با دوستان<em>به‌زودی</em></button></div>
+  <div class="nav"><div onclick="${soon}"><span>🥇</span>رده‌بندی</div><div onclick="${soon}"><span>⚙️</span>تنظیمات</div><div onclick="${soon}"><span>🛒</span>فروشگاه</div><div onclick="${soon}"><span>👤</span>پروفایل</div></div>`;
+  m.style.display='flex';
+}
+try{Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor("#3b2412");Telegram.WebApp.setBackgroundColor("#3b2412")}catch(e){}
+showMenu();start(0,[0,0]);
+</script>
+</body>
+</html>
